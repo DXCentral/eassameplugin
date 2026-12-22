@@ -1,8 +1,17 @@
 # EAS / SAME Decoder for SDR#
 
-IQ monitoring preview 1.1.5.0 · SDR# 1922 Beta · Windows x64 · .NET 10 / Airspy VDK.
+Studio 1.2.0.0 · SDR# 1922 Beta · Windows / .NET 10 · AnyCPU (x64 tested).
 
 Automatically monitors EAS/SAME headers across the available received IQ band, independently of the station being heard. A tuned-audio compatibility mode remains available. The panel shows the latest encoder ID, reception frequency, recovery confidence and channel coverage. Details and History retain actual recovered text, including damaged or incomplete headers.
+
+
+## Studio interface in 1.2.0
+
+The decoder now uses the DX Central Studio design: a power button, a clearly visible installed version, a rounded reception card, consistent selectors and matching History, Details, recording-folder and Test Calendar windows. New unread decodes still appear in red until acknowledged. Horizontal/vertical layouts, IQ channel plans, confidence evidence, CSV export and recording links remain available.
+
+Existing settings and reception history use the same preference keys. Decoder, channelization, repeat recovery, calendar matching and recording-link algorithms are unchanged. This release updates presentation; it does not claim stronger weak-signal decoding.
+
+The current `VALIDATION.md` and `VALIDATION.json` describe this UI update: native current/March x64 SDR# checks, original-IQ playback, responsive layouts and real restart persistence. The earlier version sections below describe their historical validation. No new overnight RF or sensitivity study is claimed.
 
 ## Install
 
@@ -131,7 +140,7 @@ Long unattended live sessions, different computers, every hardware/source combin
 
 ## Build and license
 
-Place the source ZIP's SAME folder beside lib in Airspy's VDK, prepare its SDR# runtime as directed by the VDK, and build with the .NET 10 SDK using `dotnet build -c Release`. SDK references are compile-time only. Restore the pinned HtmlAgilityPack 1.13.1 dependency from NuGet; its runtime DLL must remain beside the plugin. See THIRD-PARTY-NOTICES.txt and HtmlAgilityPack-LICENSE.txt.
+Place the source ZIP's SAME and Shared folders beside lib in Airspy's VDK, prepare its SDR# runtime as directed by the VDK, and build with the .NET 10 SDK using `dotnet build -c Release`. SDK references are compile-time only. Restore the pinned HtmlAgilityPack 1.13.1 dependency from NuGet; its runtime DLL must remain beside the plugin. See THIRD-PARTY-NOTICES.txt and HtmlAgilityPack-LICENSE.txt.
 
 Keep LICENSE.txt with redistribution. The Airspy VDK license and its Airspy ecosystem restriction apply.
 
